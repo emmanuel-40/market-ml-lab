@@ -65,7 +65,7 @@ yfinance ──► data/raw ──► features ──► time split ──► tr
   `304`s, and `X-Process-Time-Ms` on every response.
 - **Operable** — `/healthz`, `/readyz`, JSON logs with request IDs, consistent
   error envelopes, security headers, pagination, and deprecated legacy aliases.
-- **Tested** — 25 pytest tests plus GitHub Actions CI.
+- **Tested** - 26 pytest tests plus GitHub Actions CI.
 
 ## Project structure
 
@@ -140,7 +140,7 @@ still work but are deprecated.
 pytest
 ```
 
-25 tests cover the backtest math, snapshot validation and cache invalidation,
+26 tests cover the backtest math, snapshot validation and cache invalidation,
 API contracts, pagination, ETag `304`, legacy aliases, and security headers.
 CI runs the same command on every push via GitHub Actions.
 

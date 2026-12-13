@@ -179,12 +179,13 @@ the trades being displayed.
 pytest
 ```
 
-25 tests cover:
+26 tests cover:
 
 - next-candle fills, stop/target math, the conservative fill assumption, the
   kill switch, and threshold selection (synthetic candles);
 - snapshot validation, tampered stats, cache invalidation, missing/invalid
-  runs, default-run selection, and an empty registry;
+  runs, default-run selection, a broken default falling back to a valid run,
+  and an empty registry;
 - API contracts, pagination/filtering, ETag `304`, legacy aliases, security
   headers, and the dashboard.
 
