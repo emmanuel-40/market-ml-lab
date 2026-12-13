@@ -23,7 +23,6 @@ switch. No real orders are placed, and nothing here is financial advice.
 
 The public strategy is intentionally simple (logistic regression + toy rules).
 It loses money on the final test period, and the project reports that plainly.
-The real strategy and its parameters are private.
 
 ## Results (public toy strategy, test split)
 
@@ -39,18 +38,18 @@ The real strategy and its parameters are private.
 | Kill switch | triggered |
 
 The lesson is the point: a near-coin-flip 1h model plus ~0.3% round-trip costs
-is not an edge. The system around it is what this repo demonstrates.
+is not an edge. The system around it is what this repo demonstrates. The full
+evaluation, limitations, and metric definitions live in the
+[model card](docs/step-9-model-card.md).
 
-## Pipeline
+## Architecture
 
-```text
-yfinance ──► data/raw ──► features ──► time split ──► train ──► validate ──► test
-                                                      │          │           │
-                                                   learn      choose       simulate
-                                                   model     threshold     trades once
-                                                                             │
-                                                              FastAPI + dashboard
-```
+![Architecture](docs/images/architecture.svg)
+
+The offline pipeline is reproducible from raw data to a frozen snapshot. The API
+is read-only: it validates the snapshot, recomputes the headline metrics from
+the trade log, caches by file version, and serves the dashboard. Research never
+runs inside a request.
 
 ## Backend highlights (v0.2)
 
@@ -151,6 +150,11 @@ tiers. **Vercel Hobby** (no card) works with the included `vercel.json`; the
 included `Dockerfile` works on Railway Free or Google Cloud Run. See
 [docs/step-8-backend.md](docs/step-8-backend.md) for details.
 
+**No login by design.** The demo is read-only: no accounts, no user data, no
+writes, no secrets. Keep private snapshots out of the deployed data folder.
+Vercel password protection is a paid feature, so a private preview means not
+sharing the URL (or using a local run) until the public release.
+
 ## Documentation
 
 - [Step 1 — Data download](docs/step-1-data-download.md)
@@ -161,6 +165,7 @@ included `Dockerfile` works on Railway Free or Google Cloud Run. See
 - [Step 6 — Toy rule engine + paper backtest](docs/step-6-backtest.md)
 - [Step 7 — FastAPI service + dashboard](docs/step-7-dashboard.md)
 - [Step 8 — Production-grade backend](docs/step-8-backend.md)
+- [Step 9 — Model card](docs/step-9-model-card.md)
 - [Data dictionary](docs/data-dictionary.md)
 
 ## Disclaimer

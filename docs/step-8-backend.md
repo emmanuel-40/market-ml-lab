@@ -203,6 +203,13 @@ Unchanged and still free-tier friendly:
 Because the service is read-only and stateless, there is no database, no disk
 write, and no background worker to keep alive.
 
+## Next step
+
+The backend is only useful if the research is documented honestly. Step 9 adds a
+[model card](step-9-model-card.md) with intended use, metrics, limitations, and
+a reproduction guide, plus a rendered architecture diagram in the README.
+Deployment can wait until the project is ready to be shared publicly.
+
 ## Honest limitations
 
 - This is a read-only research registry, not a live trading service.
