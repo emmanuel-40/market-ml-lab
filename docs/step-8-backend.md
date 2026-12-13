@@ -148,10 +148,10 @@ dominated by response serialization, not research work.
 | `CORS_ORIGINS` | empty | Comma-separated allowed origins |
 | `DOCS_ENABLED` | `true` | Toggle `/docs` and `/openapi.json` |
 
-Example: show a private snapshot locally without publishing it.
+Example: serve a different snapshot folder.
 
 ```powershell
-$env:SNAPSHOT_DIR = "private"
+$env:SNAPSHOT_DIR = "C:\path\to\snapshots"
 uvicorn app.main:app --reload
 ```
 

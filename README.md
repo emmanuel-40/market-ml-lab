@@ -83,7 +83,7 @@ scripts/                data download, features, training, backtest, export
 docs/                   step-by-step writeups + data dictionary
 tests/                  pytest suite (synthetic candles, API contract, cache)
 data/                   local datasets (gitignored, reproducible)
-private/                private strategy workspace (gitignored)
+private/                local-only experiments (gitignored)
 Dockerfile              small serving image
 vercel.json             free Vercel deployment config
 ```
@@ -110,12 +110,14 @@ uvicorn app.main:app --reload
 Open <http://127.0.0.1:8000> for the dashboard and
 <http://127.0.0.1:8000/docs> for the auto-generated API docs.
 
-To view a different snapshot locally without publishing it:
+To serve snapshots from a different folder:
 
 ```powershell
-$env:SNAPSHOT_DIR = "private"
+$env:SNAPSHOT_DIR = "C:\path\to\snapshots"
 uvicorn app.main:app --reload
 ```
+
+`DEFAULT_RUN` picks the preferred run when several JSON snapshots exist.
 
 ## API
 
