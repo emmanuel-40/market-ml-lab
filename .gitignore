@@ -27,3 +27,6 @@ Thumbs.db
 
 # Private strategy work (not published)
 private/
+
+# Local dev server PIDs
+.server_pid*

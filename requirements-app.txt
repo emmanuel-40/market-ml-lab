@@ -1,0 +1,6 @@
+# Minimal runtime dependencies for serving the demo app.
+# Training/backtest scripts need the full requirements.txt; the API only needs
+# these, which keeps Docker images and cold starts small.
+fastapi>=0.111.0
+uvicorn>=0.30.0
+pydantic>=2.7.0

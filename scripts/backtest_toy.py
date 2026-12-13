@@ -141,6 +141,7 @@ def run_backtest(df: pd.DataFrame, probabilities: np.ndarray, threshold: float) 
             trades.append(
                 {
                     "timestamp": entry_time,
+                    "exit_timestamp": df.loc[i, "timestamp"],
                     "signal_prob": signal_prob,
                     "threshold": threshold,
                     "entry_price": entry_price,

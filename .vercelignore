@@ -1,0 +1,15 @@
+.venv
+venv
+.git
+.github
+private
+data/raw
+data/processed
+notebooks
+tests
+frontend
+backend
+docs
+*.md
+*.png
+.server_pid*

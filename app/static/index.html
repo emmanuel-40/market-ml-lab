@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market ML Lab — Paper Trading Demo</title>
+  <meta name="description" content="Research/paper-trading demo: BTC 1h candles, a simple ML signal, and deterministic risk rules. Not financial advice." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M14 44l10-12 8 7 12-17 6 8' stroke='%2322c55e' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">ML</span>
+        <div>
+          <h1>Market ML Lab</h1>
+          <p class="muted small" id="subtitle">Paper-trading research demo</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill pill-warn">Research only</span>
+        <a class="pill" href="/docs" target="_blank" rel="noreferrer">API docs</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2 id="demo-title">Loading demo…</h2>
+        <p class="muted" id="meta-line"></p>
+      </div>
+      <p class="muted note" id="note"></p>
+    </section>
+
+    <section id="stats" class="stats-grid" aria-label="Summary statistics"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Price &amp; trades</h3>
+          <span class="muted small">Candles are UTC. Click a trade below to zoom to it.</span>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-first" class="btn" type="button">First trade</button>
+          <button id="btn-fit" class="btn" type="button">Fit all</button>
+        </div>
+      </div>
+      <div id="price-chart" class="chart chart-price"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Equity curve</h3>
+          <span class="muted small">Fake money, after fees &amp; slippage.</span>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-green"></i> Strategy</span>
+          <span class="legend-item"><i class="dot dot-gray"></i> Buy &amp; hold</span>
+        </div>
+      </div>
+      <div id="equity-chart" class="chart chart-equity"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Trades</h3>
+          <span class="muted small" id="trade-count"></span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="trades-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Entry (UTC)</th>
+              <th>Exit (UTC)</th>
+              <th class="num">P(up)</th>
+              <th class="num">Entry</th>
+              <th class="num">Exit</th>
+              <th>Reason</th>
+              <th class="num">Net</th>
+              <th class="num">Equity</th>
+            </tr>
+          </thead>
+          <tbody id="trades-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel how">
+      <h3>How it works</h3>
+      <div class="how-grid">
+        <div>
+          <span class="step">1</span>
+          <h4>Data</h4>
+          <p>BTC-USD 1h candles from yfinance, cleaned and split by time: train, validation, test. No shuffling.</p>
+        </div>
+        <div>
+          <span class="step">2</span>
+          <h4>Model</h4>
+          <p>A simple logistic regression outputs P(next hour up). It is a weak signal, not a crystal ball.</p>
+        </div>
+        <div>
+          <span class="step">3</span>
+          <h4>Rules</h4>
+          <p>The rule engine decides: trade only above the confidence threshold, with stop-loss, take-profit, and a max-drawdown kill switch.</p>
+        </div>
+      </div>
+      <p class="muted small">
+        Public demo uses toy rules. The production strategy is private. This page is a system demo, not a profit claim.
+      </p>
+    </section>
+
+    <footer>
+      <p class="muted small" id="disclaimer"></p>
+      <p class="muted small">Built with FastAPI, pandas, scikit-learn, and lightweight-charts.</p>
+    </footer>
+  </div>
+</body>
+</html>
