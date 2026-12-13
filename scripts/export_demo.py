@@ -15,6 +15,7 @@ Run:
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -45,6 +46,12 @@ def iso(ts) -> str:
 
 def r(value: float, digits: int = 6) -> float:
     return round(float(value), digits)
+
+
+def ratio(value: float, digits: int = 4) -> float | None:
+    """JSON-safe ratio: Infinity is not valid JSON for browsers."""
+    value = float(value)
+    return round(value, digits) if math.isfinite(value) else None
 
 
 def main() -> None:
@@ -127,7 +134,7 @@ def main() -> None:
             "wins": wins,
             "losses": losses,
             "win_rate": r(result["win_rate"], 6),
-            "profit_factor": r(result["profit_factor"], 4),
+            "profit_factor": ratio(result["profit_factor"]),
             "avg_trade_return": r(result["avg_trade_return"], 6),
             "fees_paid": r(result["fees_paid"], 2),
             "killed": bool(result["killed"]),

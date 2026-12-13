@@ -68,6 +68,10 @@ The target is the answer key. It is never used as an input feature.
 | `toy_trades_test.csv` | Audit log: one row per simulated test trade |
 | `app/data/demo_1h.json` | Frozen dashboard snapshot (committed) |
 
+The API treats every JSON file in `app/data/` as a **run**. Adding another file
+makes it appear in the dashboard's run selector, and its metrics are recomputed
+from its own trade log.
+
 ### `toy_trades_test.csv` columns
 
 | Column | Meaning |

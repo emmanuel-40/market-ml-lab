@@ -1,5 +1,11 @@
 # Step 7 — FastAPI Service + Interactive Dashboard
 
+> **Update (v0.2):** the service now exposes a versioned run registry under
+> `/api/v1`, validates snapshots, recomputes metrics, and adds caching, health
+> probes, and pagination. The `/api/*` endpoints described below still work as
+> deprecated aliases. See [step-8-backend.md](step-8-backend.md) for the current
+> architecture.
+
 **Research / paper trading only. Not financial advice. No real orders.**
 
 ## What this step is

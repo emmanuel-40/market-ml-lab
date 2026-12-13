@@ -89,6 +89,27 @@ h4 { font-size: 14px; margin: 8px 0 4px; }
   color: #fbbf24;
 }
 
+.pill-ok {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.10);
+  color: #4ade80;
+}
+
+.select {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(148, 163, 184, 0.06);
+  color: var(--text);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  max-width: 280px;
+}
+
+.select:hover { border-color: rgba(148, 163, 184, 0.35); }
+.select:focus-visible { outline: 2px solid rgba(56, 189, 248, 0.6); outline-offset: 2px; }
+
 .hero {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -270,4 +291,7 @@ footer p { margin: 6px 0; }
   .chart-equity { height: 240px; }
   .panel { padding: 14px; }
   .panel-head { flex-direction: column; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .topbar-right { width: 100%; }
+  .select { max-width: 100%; }
 }
