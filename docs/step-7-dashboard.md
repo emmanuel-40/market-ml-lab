@@ -1,4 +1,4 @@
-# Step 7 — FastAPI Service + Interactive Dashboard
+# Step 7: FastAPI Service + Interactive Dashboard
 
 > **Update (v0.2):** the service now exposes a versioned run registry under
 > `/api/v1`, validates snapshots, recomputes metrics, and adds caching, health
@@ -10,7 +10,7 @@
 
 ## What this step is
 
-Steps 1–6 produced scripts and a standalone equity chart. Step 7 turns the same
+Steps 1 to 6 produced scripts and a standalone equity chart. Step 7 turns the same
 logic into a small web product:
 
 - a **FastAPI** backend with JSON endpoints and free Swagger docs at `/docs`;
@@ -21,7 +21,7 @@ logic into a small web product:
 The architectural point is the same as the rest of the project:
 **the model suggests, the rules decide.**
 
-![Dashboard](images/step-7-dashboard.png)
+See the current dashboard screenshot in [Step 8](step-8-backend.md).
 
 ## Architecture
 
@@ -121,7 +121,7 @@ vercel
 
 `vercel.json` routes every request to `api/index.py` and bundles `app/**`,
 including the snapshot and the dashboard. `api/requirements.txt` keeps the
-function small — training dependencies are not installed in the cloud.
+function small because training dependencies are not installed in the cloud.
 
 ### Railway / Cloud Run (Docker)
 

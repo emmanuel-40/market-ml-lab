@@ -1,10 +1,10 @@
-# Step 9 — Model Card
+# Step 9: Model Card
 
 **Research / paper trading only. Not financial advice. No real orders are placed.**
 
 This is a model card for the public demo model that powers the dashboard. It
 follows the spirit of the standard model-card format: what the model is for,
-what data it saw, how it scored, and — most importantly — why it should not be
+what data it saw, how it scored, and, most importantly, why it should not be
 trusted with money.
 
 | Field | Value |
@@ -111,7 +111,7 @@ Known data quirks:
 Random forest (`n_estimators=300`, `max_depth=6`, `min_samples_leaf=50`)
 overfits: it drops from 59.73% on train to 49.36% on test and does not beat the
 logistic baseline. The test set is 48.90% "up" hours, so 50.37% accuracy is a
-very small edge — well within the noise of a 2,589-row sample.
+very small edge, well within the noise of a 2,589-row sample.
 
 ### 4.2 Threshold selection (validation only)
 
@@ -145,7 +145,7 @@ is a judgement call made on validation data, not evidence of a durable edge.
 ### 4.4 How the simulated trades work
 
 - Signal at the **close** of candle `i`; entry at the **open** of candle `i+1`.
-- Exit at that candle's close, the stop, or the target — whichever comes first.
+- Exit at that candle's close, the stop, or the target, whichever comes first.
 - If both the 1% stop and the 2% target are touched inside the same candle, the
   stop is assumed first (conservative).
 - Costs: 10 bps fee per side + 5 bps slippage per side.

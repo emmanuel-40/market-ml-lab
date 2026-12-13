@@ -12,7 +12,7 @@ switch. No real orders are placed, and nothing here is financial advice.
 
 ![Dashboard](docs/images/step-8-dashboard.png)
 
-## What this is — and what it is not
+## What this is, and what it is not
 
 | This project is | This project is not |
 |---|---|
@@ -44,7 +44,7 @@ evaluation, limitations, and metric definitions live in the
 
 ## Architecture
 
-![Architecture](docs/images/architecture.svg)
+<img src="docs/images/architecture.svg" alt="Architecture diagram" width="820" />
 
 The offline pipeline is reproducible from raw data to a frozen snapshot. The API
 is read-only: it validates the snapshot, recomputes the headline metrics from
@@ -53,16 +53,16 @@ runs inside a request.
 
 ## Backend highlights (v0.2)
 
-- **Run registry** — every `*.json` snapshot is validated on load; corrupt files
+- **Run registry**: every `*.json` snapshot is validated on load; corrupt files
   are rejected, never served.
-- **Computed metrics** — trades, win rate, profit factor, return, and drawdown
+- **Computed metrics**: trades, win rate, profit factor, return, and drawdown
   are recomputed from the trade log, with a stored-vs-computed integrity report.
-- **Live updates** — the store reloads a changed snapshot by `(mtime, size)`, and
+- **Live updates**: the store reloads a changed snapshot by `(mtime, size)`, and
   the dashboard polls every 30 s, so a regenerated run updates the win rate
   without a restart.
-- **Fast and cheap** — precomputed snapshots, in-memory cache, gzip, `ETag`
+- **Fast and cheap**: precomputed snapshots, in-memory cache, gzip, `ETag`
   `304`s, and `X-Process-Time-Ms` on every response.
-- **Operable** — `/healthz`, `/readyz`, JSON logs with request IDs, consistent
+- **Operable**: `/healthz`, `/readyz`, JSON logs with request IDs, consistent
   error envelopes, security headers, pagination, and deprecated legacy aliases.
 - **Tested** - 26 pytest tests plus GitHub Actions CI.
 
@@ -159,15 +159,15 @@ sharing the URL (or using a local run) until the public release.
 
 ## Documentation
 
-- [Step 1 — Data download](docs/step-1-data-download.md)
-- [Step 2 — Exploratory analysis](docs/step-2-eda.md)
-- [Step 3 — Features, target, and time split](docs/step-3-features.md)
-- [Step 4 — Logistic baseline](docs/step-4-baseline.md)
-- [Step 5 — Random forest comparison](docs/step-5-random-forest.md)
-- [Step 6 — Toy rule engine + paper backtest](docs/step-6-backtest.md)
-- [Step 7 — FastAPI service + dashboard](docs/step-7-dashboard.md)
-- [Step 8 — Production-grade backend](docs/step-8-backend.md)
-- [Step 9 — Model card](docs/step-9-model-card.md)
+- [Step 1: Data download](docs/step-1-data-download.md)
+- [Step 2: Exploratory analysis](docs/step-2-eda.md)
+- [Step 3: Features, target, and time split](docs/step-3-features.md)
+- [Step 4: Logistic baseline](docs/step-4-baseline.md)
+- [Step 5: Random forest comparison](docs/step-5-random-forest.md)
+- [Step 6: Toy rule engine + paper backtest](docs/step-6-backtest.md)
+- [Step 7: FastAPI service + dashboard](docs/step-7-dashboard.md)
+- [Step 8: Production-grade backend](docs/step-8-backend.md)
+- [Step 9: Model card](docs/step-9-model-card.md)
 - [Data dictionary](docs/data-dictionary.md)
 
 ## Disclaimer

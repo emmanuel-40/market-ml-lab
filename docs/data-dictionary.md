@@ -47,8 +47,8 @@ compute 24h/72h lookback features, and empty-volume rows are dropped.
 | `ret_1h`, `ret_3h`, `ret_6h`, `ret_24h` | Close-to-close return over the last 1/3/6/24 hours |
 | `vol_12h`, `vol_24h` | Rolling standard deviation of 1h returns |
 | `ma_ratio_24h`, `ma_ratio_72h` | Close divided by its 24h/72h moving average (trend) |
-| `hl_range` | `(High - Low) / Open` — candle size |
-| `oc_return` | `(Close - Open) / Open` — candle body |
+| `hl_range` | `(High - Low) / Open`: candle size |
+| `oc_return` | `(Close - Open) / Open`: candle body |
 | `volume_change` | Volume relative to the previous candle |
 
 ### Target

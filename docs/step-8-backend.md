@@ -1,4 +1,4 @@
-# Step 8 — Production-grade Backend
+# Step 8: Production-grade Backend
 
 **Research / paper trading only. Not financial advice. No real orders.**
 
@@ -106,10 +106,10 @@ disagreement. That is how the dashboard can safely show “Stats verified” or
 
 ## Caching and performance
 
-- **Precomputed snapshot** — no backtest runs inside the request.
+- **Precomputed snapshot**: no backtest runs inside the request.
 - **In-memory cache** keyed by `(mtime_ns, size)`; a changed file reloads on the
   next request without a server restart.
-- **ETag / 304** — repeat requests return no body.
+- **ETag / 304**: repeat requests return no body.
 - **GZip** for payloads above 1 KB.
 - **`X-Process-Time-Ms`** on every response for quick local checks.
 
@@ -140,7 +140,7 @@ dominated by response serialization, not research work.
 | Variable | Default | Purpose |
 |---|---|---|
 | `SNAPSHOT_DIR` | `app/data` | Folder scanned for `*.json` runs |
-| `DEMO_PATH` | – | Legacy single-file override |
+| `DEMO_PATH` | - | Legacy single-file override |
 | `DEFAULT_RUN` | newest file | Preferred run ID |
 | `CACHE_TTL_SECONDS` | `60` | `Cache-Control` max-age |
 | `LOG_LEVEL` | `INFO` | Log verbosity |
@@ -195,9 +195,9 @@ GitHub Actions runs the suite on every push.
 
 Unchanged and still free-tier friendly:
 
-- **Vercel Hobby** — `vercel.json` + `api/index.py`; only FastAPI and Pydantic
+- **Vercel Hobby**: `vercel.json` + `api/index.py`; only FastAPI and Pydantic
   are installed in the function.
-- **Docker** — `Dockerfile` uses `requirements-app.txt`, runs on Railway Free
+- **Docker**: `Dockerfile` uses `requirements-app.txt`, runs on Railway Free
   or Cloud Run.
 
 Because the service is read-only and stateless, there is no database, no disk

@@ -319,7 +319,7 @@ function renderTrades(data) {
       index + 1,
       shortTime(trade.entry_time),
       shortTime(trade.exit_time),
-      trade.signal_prob == null ? "—" : trade.signal_prob.toFixed(3),
+      trade.signal_prob == null ? "-" : trade.signal_prob.toFixed(3),
       money.format(trade.entry_price),
       money.format(trade.exit_price),
       (REASON_LABEL[trade.exit_reason] || trade.exit_reason).toLowerCase(),
