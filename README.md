@@ -42,6 +42,8 @@ is not an edge. The system around it is what this repo demonstrates. The full
 evaluation, limitations, and metric definitions live in the
 [model card](docs/step-9-model-card.md).
 
+![Model comparison](docs/images/model-comparison.png)
+
 ## Architecture
 
 <img src="docs/images/architecture.svg" alt="Architecture diagram" width="820" />
@@ -134,6 +136,21 @@ uvicorn app.main:app --reload
 
 The pre-0.2 aliases (`/api/health`, `/api/summary`, `/api/demo`, `/api/trades`)
 still work but are deprecated.
+
+## Skills demonstrated
+
+- **Data work**: pandas/NumPy, data download, cleaning, exploratory analysis, and feature engineering from OHLCV candles.
+- **Supervised ML**: scikit-learn logistic regression and random forest, chronological train/validation/test split, and overfitting checks.
+- **Evaluation**: accuracy/precision/recall/F1, confusion matrix, and paper-trading metrics (win rate, return, drawdown, profit factor) with fees/slippage.
+- **Python backend**: FastAPI, Pydantic validation, versioned read-only API, ETag caching, health/readiness probes, and structured logs.
+- **Engineering quality**: 26 pytest tests, GitHub Actions CI, reproducible scripts, model card, and architecture/docs.
+
+## Limitations and next steps
+
+- Paper trading only. No live trading and no financial advice.
+- One symbol (BTC-USD), one timeframe (1h), one simple target.
+- Single time split; walk-forward validation is a good next step.
+- No deep learning, NLP, or Hugging Face in this project. The next project will cover those.
 
 ## Tests
 
